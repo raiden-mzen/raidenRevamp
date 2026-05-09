@@ -1,0 +1,264 @@
+/* ── Container ─────────────────────────────────────────── */
+.projects-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6rem 5%;
+  overflow: hidden;
+}
+
+/* ── Scanlines — identical to Hero ────────────────────── */
+.projects-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.07) 3px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Pre-label — reuses Hero's classes ─────────────────── */
+/* .pre-line, .pre-line-gold, .pre-text are already in Hero.css */
+.projects-pre-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--p5-grey-text);
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Title block ───────────────────────────────────────── */
+.projects-title-block {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.5rem;
+}
+
+.projects-heading {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  color: var(--p5-light-text);
+  margin: 0 0 0.5rem;
+  line-height: 1;
+  padding-top   : 1.2rem;
+}
+
+.projects-bracket {
+  color: var(--p5-red);
+  font-size: 0.85em;
+}
+
+.projects-subheading {
+  font-size: 1rem;
+  color: var(--p5-grey-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  padding-top: 3.5rem;
+}
+
+/* ── Divider — mirrors hero-divider ────────────────────── */
+.projects-divider {
+  width: 280px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--p5-red) 40%,
+    var(--p5-gold) 60%,
+    transparent
+  );
+  transform-origin: center;
+  margin-bottom: 3.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Grid ──────────────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Card shell ────────────────────────────────────────── */
+.project-card {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 4px; /* Sharp corners — P5 feels angular */
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+}
+
+.project-card:hover {
+  border-color: rgba(255, 0, 0, 0.4);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.08);
+}
+
+/* ── Image area ────────────────────────────────────────── */
+.project-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  overflow: hidden;
+}
+
+.project-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: grayscale(20%);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.04);
+  filter: grayscale(0%) brightness(0.5);
+}
+
+/* ── Overlay — shows GitHub link ───────────────────────── */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.project-link:hover {
+  background: var(--p5-red);
+  border-color: var(--p5-red);
+  color: #fff;
+}
+
+.project-link .btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.project-link:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Corner accents — P5 UI detail ────────────────────── */
+.project-corner-tl,
+.project-corner-br {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.project-corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--p5-red);
+  border-left: 2px solid var(--p5-red);
+}
+
+.project-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--p5-gold);
+  border-right: 2px solid var(--p5-gold);
+}
+
+/* ── Content block ─────────────────────────────────────── */
+.project-content {
+  padding: 1.25rem 1.5rem 1.5rem;
+  position: relative;
+}
+
+/* Index number — P5 flavor */
+.project-index {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--p5-red);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--p5-light-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+  
+}
+
+.project-description {
+  font-size: 0.9rem;
+  color: var(--p5-grey-text);
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+/* ── Tech tags ─────────────────────────────────────────── */
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tech-tag {
+  background: transparent;
+  color: var(--p5-gold);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.project-tech-tag:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: var(--p5-gold);
+}

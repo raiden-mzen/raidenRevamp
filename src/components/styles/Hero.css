@@ -1,0 +1,403 @@
+:root {
+
+  --p5-red: #ff0000;
+
+  --p5-gold: #ffd700;
+
+  --p5-dark-bg: #121212;
+
+  --p5-light-text: #f0f0f0;
+
+  --p5-grey-text: #a0a0a0;
+
+  --p5-light: #f0f0f0;
+
+  --p5-gray: rgba(255, 255, 255, 0.55);
+
+}
+
+
+
+.hero-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 100vh;
+
+  width: 100%;
+
+  color: var(--p5-light-text);
+
+  padding: 2rem;
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+
+
+.hero-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 2.5rem;
+
+}
+
+
+
+.hero-title-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+}
+
+
+
+.hero-title-static {
+
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+
+  font-weight: 700;
+
+  color: var(--p5-grey-text);
+
+  margin-bottom: -1rem; /* Pulls the name up */
+
+  display: block;
+
+}
+
+
+
+.fuzzy-name-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+padding-top: 3rem;
+}
+
+
+
+.hero-cta-row {
+
+  display: flex;
+
+  gap: 1rem;
+
+  margin-top: 1rem;
+
+}
+
+
+
+.cta-btn-primary,
+.cta-btn-outline {
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer; /* Re-enable cursor for buttons */
+  text-decoration: none;
+}
+
+
+
+.cta-btn-primary {
+
+  background-color: var(--p5-red);
+
+  color: #fff;
+
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+
+}
+
+
+
+.cta-btn-primary:hover {
+
+  transform: translateY(-3px);
+
+  background-color: #fff;
+
+  color: var(--p5-red);
+
+  border-color: var(--p5-red);
+
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+
+}
+
+
+
+.cta-btn-outline {
+
+  background-color: transparent;
+
+  color: #fff;
+
+  border-color: rgba(255, 255, 255, 0.5);
+
+}
+
+
+
+.cta-btn-outline:hover {
+
+  background-color: #fff;
+
+  color: var(--p5-dark-bg);
+
+  border-color: #fff;
+
+}
+
+
+
+.hero-pre-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--p5-grey-text);
+}
+
+
+
+.pre-line {
+
+  width: 30px;
+
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.3);
+
+}
+
+
+
+.pre-line-gold {
+
+  width: 15px;
+
+  height: 1px;
+
+  background: #ffd700;
+
+}
+
+
+
+/* — Bento grid (unchanged) — */
+
+.bento-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  grid-template-rows: repeat(3, auto);
+
+  gap: 1rem;
+
+  width: 100%;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+}
+
+
+
+.bento-box {
+
+  background-color: rgba(23, 23, 23, 0.7);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 12px;
+
+  padding: 1.5rem;
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.bento-box:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+}
+
+.bento-box h2 { font-size: 1.5rem; color: var(--p5-red); margin-bottom: 0.5rem; }
+
+.bento-box p { color: var(--p5-grey-text); font-size: 0.9rem; }
+
+
+
+.about { grid-column: span 2; }
+
+.work { grid-column: span 2; }
+
+.gallery { grid-column: span 1; }
+
+.contact { grid-column: span 1; }
+
+.title {
+
+  grid-column: span 4;
+
+  text-align: center;
+
+  background: none;
+
+  border: none;
+
+  backdrop-filter: none;
+
+  -webkit-backdrop-filter: none;
+
+}/* ── Scanlines ─────────────────────────────────────────── */
+.hero-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.07) 3px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Name wrapper + slash accent ───────────────────────── */
+.hero-name-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Role ticker ───────────────────────────────────────── */
+.hero-role-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  min-height: 1.6em;
+}
+
+.hero-role-bracket {
+  color: var(--p5-red);
+  font-size: 1.1rem;
+}
+
+.hero-role-text {
+  color: var(--p5-gold);
+  display: inline-block;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* ── Divider ───────────────────────────────────────────── */
+.hero-divider {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--p5-red) 40%,
+    var(--p5-gold) 60%,
+    transparent
+  );
+  transform-origin: left center;
+}
+
+/* ── CTA button arrow ──────────────────────────────────── */
+.cta-btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.cta-btn-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Scroll indicator ──────────────────────────────────── */
+.hero-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.5rem;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--p5-red), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+
+.scroll-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--p5-grey-text);
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50%       { opacity: 1;   transform: scaleY(1);   }
+}

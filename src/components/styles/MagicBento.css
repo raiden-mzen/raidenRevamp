@@ -1,0 +1,91 @@
+.bento-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 1000px;
+  height: 700px;
+  margin: 2rem auto;
+  position: relative;
+}
+
+.particle-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: opacity 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform, opacity;
+  perspective: 1000px;
+}
+
+.bento-grid-container.text-auto-hide .particle-card:hover .card-content {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.card-content {
+  padding: 1.5rem;
+  color: white;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.card-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-description {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.5rem;
+}
+
+.card-1 { grid-column: 1 / 3; grid-row: 1 / 2; }
+.card-2 { grid-column: 3 / 4; grid-row: 1 / 2; }
+.card-3 { grid-column: 1 / 2; grid-row: 2 / 4; }
+.card-4 { grid-column: 2 / 4; grid-row: 2 / 3; }
+.card-5 { grid-column: 2 / 3; grid-row: 3 / 4; }
+.card-6 { grid-column: 3 / 4; grid-row: 3 / 4; }
+
+.particle-card::before {
+  content: '';
+  position: absolute;
+  top: var(--glow-y, 50%);
+  left: var(--glow-x, 50%);
+  transform: translate(-50%, -50%);
+  width: var(--glow-radius, 300px);
+  height: var(--glow-radius, 300px);
+  background: radial-gradient(circle, rgba(var(--glow-color), 0.6), transparent 70%);
+  opacity: var(--glow-intensity, 0);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

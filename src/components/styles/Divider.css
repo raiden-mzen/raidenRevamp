@@ -1,0 +1,7 @@
+.divider {
+  width: 100%;
+  max-width: 1000px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 1rem auto;
+}

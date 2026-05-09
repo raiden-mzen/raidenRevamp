@@ -1,0 +1,190 @@
+.contact-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6rem 5%;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+/* ── Scanlines — matches Hero/Projects ─────────────────── */
+.contact-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.07) 3px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Pre-label ──────────────────────────────────────────── */
+.contact-pre-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--p5-grey-text);
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Heading ────────────────────────────────────────────── */
+.contact-heading-block {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Divider — mirrors projects-divider ─────────────────── */
+.contact-divider {
+  width: 280px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--p5-red) 40%,
+    var(--p5-gold) 60%,
+    transparent
+  );
+  transform-origin: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Content grid ───────────────────────────────────────── */
+.contact-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4rem;
+  align-items: start;
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Left: text block ───────────────────────────────────── */
+.contact-text {
+  padding-top: 0.5rem;
+}
+
+.contact-text p {
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 1.5rem;
+}
+
+.contact-text p:last-child {
+  margin-bottom: 0;
+  color: var(--p5-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+
+/* ── Right: form ────────────────────────────────────────── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--p5-grey-text);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid var(--p5-red);  /* P5 accent */
+  border-radius: 0;                       /* Sharp — P5 angular */
+  color: #fff;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  box-sizing: border-box;
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  background-color: #161616;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-left-color: var(--p5-gold);     /* Gold on focus */
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+}
+
+/* ── Submit button — matches cta-btn-primary ────────────── */
+.submit-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 12px 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--p5-red);
+  color: #fff;
+  border: 2px solid var(--p5-red);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.25);
+  margin-top: 0.5rem;
+}
+
+.submit-button:hover {
+  transform: translateY(-3px);
+  background-color: #fff;
+  color: var(--p5-red);
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.45);
+}
+
+.submit-button .btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.submit-button:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

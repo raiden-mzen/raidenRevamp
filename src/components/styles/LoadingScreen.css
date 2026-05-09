@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@600&family=Montserrat:wght@400;700&display=swap');
+
+:root {
+  --p5-red: #ff0000;
+  --p5-dark: #121212;
+  --p5-light: #f0f0f0;
+  --font-main: 'Montserrat', sans-serif;
+  --font-accent: 'Teko', sans-serif;
+}
+
+.ls-container {
+  position: fixed;
+  inset: 0;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 9999;
+  font-family: var(--font-main);
+}
+
+.ls-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+}
+
+.ls-bg-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.2) 4px,
+    rgba(0, 0, 0, 0.2) 8px
+  );
+}
+
+.ls-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 3px
+  );
+  pointer-events: none;
+}
+
+.ls-roman {
+  position: absolute;
+  font-family: var(--font-accent);
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.04);
+  user-select: none;
+}
+
+.ls-card-wrap {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ls-glitch {
+  position: absolute;
+  font-family: var(--font-accent);
+  font-size: 2.5rem;
+  color: var(--p5-red);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  user-select: none;
+  text-shadow: 
+    -2px -2px 0 var(--p5-dark),  
+     2px -2px 0 var(--p5-dark),
+    -2px  2px 0 var(--p5-dark),
+     2px  2px 0 var(--p5-dark);
+  animation: glitch 1.5s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  25% { transform: translate(2px, -2px); opacity: 0.8; }
+  50% { transform: translate(-2px, 2px); opacity: 1; }
+  75% { transform: translate(2px, 2px); opacity: 0.6; }
+}
+
+.ls-card {
+  width: 320px;
+  height: 500px;
+  background: #1a1a1a;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  color: var(--p5-light);
+  animation: glow-pulse 2s infinite ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(255,0,0,0.4), inset 0 0 60px rgba(255,0,0,0.05);
+  }
+  50% {
+    box-shadow: 0 0 80px rgba(255,0,0,0.9), inset 0 0 100px rgba(255,0,0,0.12);
+  }
+}
+
+.ls-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--p5-red);
+}
+.ls-corner-tl { top: -10px; left: -10px; border-right: none; border-bottom: none; }
+.ls-corner-tr { top: -10px; right: -10px; border-left: none; border-bottom: none; }
+.ls-corner-bl { bottom: -10px; left: -10px; border-right: none; border-top: none; }
+.ls-corner-br { bottom: -10px; right: -10px; border-left: none; border-top: none; }
+
+.ls-card-inner {
+  padding: 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.ls-glyph {
+  font-size: 2rem;
+  color: var(--p5-red);
+}
+
+.ls-title {
+  padding-top: 20px;
+  font-family: var(--font-accent);
+  font-size: 4rem;
+  line-height: 1;
+  margin: 10px 0 0 0;
+  text-transform: uppercase;
+  
+}
+
+.ls-title-accent {
+  
+  font-family: var(--font-accent);
+  font-size: 4rem;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+  color: var(--p5-red);
+}
+
+.ls-divider {
+  width: 80%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 25px 0;
+}
+
+.ls-arcana {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.ls-cta {
+  margin-top: auto;
+  padding-bottom: 50px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

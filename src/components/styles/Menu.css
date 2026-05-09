@@ -1,0 +1,137 @@
+/* Using the same Persona 5 inspired variables */
+:root {
+  --p5-red: #ff0000;
+  --p5-black: #000;
+  --p5-white: #fff;
+  --p5-light-text: #f0f0f0;
+  --p5-grey: #888;
+}
+
+.menu-toggle {
+  position: fixed;
+  top: 2.5rem;
+  right: 2.5rem;
+  z-index: 1001; /* Ensure it's above other content */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  color: var(--p5-light-text);
+  mix-blend-mode: difference; /* Cool effect against different backgrounds */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-wrap {
+  width: 1.5rem;
+  height: 1.5rem;
+  position: relative;
+}
+
+.plus-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform-origin: 50% 50%;
+}
+
+.plus-line-v {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.plus-line-h {
+  transform: translateY(-50%);
+}
+
+.menu-toggle-text {
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.menu-overlay {
+  position: absolute; /* Changed from fixed to absolute */
+  top: 0;
+  left: 0; /* The parent is now positioned, so this works */
+  width: 100%;
+  height: 100%;
+  background-color: var(--p5-black);
+  /* z-index is now handled inline in JSX */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Align to top */
+  align-items: flex-start; /* Align to left */
+  padding: 8rem 4rem 4rem;
+  box-sizing: border-box; /* Ensure padding is included in width/height */
+}
+
+.menu-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.menu-item-number {
+  font-size: 0.875rem;
+  color: var(--p5-grey);
+  font-weight: 400;
+}
+
+.menu-link {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Responsive font size */
+  font-weight: 600;
+  color: var(--p5-light-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.menu-link:hover {
+  color: var(--p5-red);
+}
+
+.menu-socials {
+  margin-top: auto; /* Pushes socials to the bottom */
+  padding-top: 2rem;
+  width: 100%;
+}
+
+.socials-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--p5-grey);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.socials-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.social-link {
+  color: var(--p5-light-text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.social-link:hover {
+  color: var(--p5-white);
+}
